@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: loafing-pond-server
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build -w packages/shared && npm run build -w apps/server
+    startCommand: npm run start -w apps/server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
