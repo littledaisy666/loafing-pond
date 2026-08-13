@@ -1,136 +1,175 @@
 .app-shell {
-  min-height: 100vh;
-  display: grid;
-  grid-template-rows: auto minmax(360px, 1fr) auto;
-  gap: 18px;
-  padding: clamp(16px, 3vw, 34px);
-  background:
-    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.85), transparent 28%),
-    linear-gradient(135deg, #e7f8f6 0%, #d8eff8 100%);
-}
-
-.status-bar,
-.bottom-bar {
-  width: min(1120px, 100%);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.status-bar h1 {
-  margin: 0;
-  color: #123f55;
-  font-size: clamp(2rem, 5vw, 4.6rem);
-  letter-spacing: -0.06em;
-}
-
-.eyebrow {
-  margin: 0 0 4px;
-  color: #4e94a5;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.status-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 8px 14px;
-  border: 1px solid rgba(48, 132, 156, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow: 0 8px 24px rgba(45, 131, 154, 0.08);
-  color: #1d5870;
-  font-weight: 700;
-}
-
-.pill--connected {
-  color: #207a60;
-}
-
-.pill--muted {
-  color: #7a8e96;
-}
-
-.pond-card {
-  width: min(1120px, 100%);
-  min-height: min(62vh, 680px);
-  margin: 0 auto;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  border: 1px solid rgba(34, 115, 139, 0.16);
-  border-radius: clamp(24px, 4vw, 44px);
-  background: rgba(255, 255, 255, 0.42);
-  box-shadow: 0 30px 90px rgba(28, 105, 130, 0.2);
+  background: #42bde3;
+}
+
+.pond-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
 .pool-canvas {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: min(62vh, 680px);
 }
 
-.bottom-bar {
-  color: #3d7383;
-  font-weight: 650;
+.status-bar {
+  position: absolute;
+  z-index: 2;
+  top: clamp(12px, 2vw, 24px);
+  right: clamp(12px, 2vw, 24px);
+  left: clamp(12px, 2vw, 24px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
 }
 
-.bottom-bar p {
-  margin: 0;
+.brand-mark,
+.status-pills,
+.duck-hint,
+.share-button {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 12px 36px rgba(20, 99, 130, 0.16);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+
+.brand-mark {
+  flex: none;
+  padding: 13px 18px;
+  border-radius: 18px;
+  color: #123f55;
+  font-size: clamp(0.84rem, 1.5vw, 1rem);
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 20px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 11px;
+  border-radius: 14px;
+  color: #174f66;
+  font-size: 0.84rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.pill--connected {
+  color: #14664f;
+}
+
+.pill--muted {
+  color: #647b84;
+}
+
+.duck-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(18px, 3vw, 32px);
+  max-width: min(72vw, 440px);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  padding: 11px 17px;
+  color: #174f66;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-align: center;
+  pointer-events: none;
+}
+
+.duck-hint--subtle {
+  opacity: 0.78;
+}
+
+.share-area {
+  position: absolute;
+  z-index: 3;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
 }
 
 .share-button {
   cursor: pointer;
-  border: 0;
   border-radius: 999px;
-  padding: 12px 18px;
-  background: #123f55;
-  color: #fff;
-  box-shadow: 0 12px 28px rgba(18, 63, 85, 0.22);
+  padding: 13px 19px;
+  color: #123f55;
   font-weight: 800;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
 .share-button:hover {
-  transform: translateY(-1px);
-  background: #0c3042;
-  box-shadow: 0 14px 32px rgba(18, 63, 85, 0.28);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 16px 40px rgba(20, 99, 130, 0.22);
+}
+
+.share-button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.92);
+  outline-offset: 3px;
 }
 
 @media (max-width: 720px) {
-  .app-shell {
-    grid-template-rows: auto minmax(420px, 1fr) auto;
-    gap: 14px;
-    padding: 14px;
+  .status-bar {
+    gap: 8px;
   }
 
-  .status-bar,
-  .bottom-bar {
-    align-items: stretch;
-    flex-direction: column;
+  .brand-mark {
+    padding: 11px 13px;
+    border-radius: 16px;
+    letter-spacing: 0.1em;
   }
 
   .status-pills {
-    justify-content: flex-start;
+    max-width: min(64vw, 360px);
+    gap: 0;
+    padding: 4px;
+    border-radius: 17px;
   }
 
-  .pond-card,
-  .pool-canvas {
-    min-height: 56vh;
+  .pill {
+    min-height: 29px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+
+  .duck-hint {
+    right: 12px;
+    bottom: 72px;
+    left: 12px;
+    max-width: none;
+    transform: none;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+
+  .share-area {
+    left: 12px;
   }
 
   .share-button {
@@ -138,29 +177,23 @@
   }
 }
 
-.pond-card {
-  position: relative;
+@media (max-width: 430px) {
+  .status-bar {
+    align-items: flex-start;
+  }
+
+  .status-pills {
+    display: grid;
+    justify-items: end;
+  }
+
+  .pill {
+    min-height: 25px;
+  }
 }
 
-.duck-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  max-width: min(86%, 440px);
-  transform: translateX(-50%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.68);
-  box-shadow: 0 14px 34px rgba(28, 105, 130, 0.16);
-  color: #225b70;
-  font-size: 0.94rem;
-  font-weight: 800;
-  text-align: center;
-  pointer-events: none;
-  backdrop-filter: blur(10px);
-}
-
-.duck-hint--subtle {
-  opacity: 0.72;
+@media (prefers-reduced-motion: reduce) {
+  .share-button {
+    transition: none;
+  }
 }
