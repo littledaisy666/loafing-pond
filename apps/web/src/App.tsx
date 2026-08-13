@@ -30,7 +30,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <StatusBar connected={connected} onlineCount={onlineCount} duckCount={duckCount} />
-      <section className="pond-card" aria-label="摸鱼池画布">
+      <section className="pond-stage" aria-label="摸鱼池画布">
         <PoolCanvas ducks={ducks} viewport={viewport} />
         <DuckAwayHint
           connected={connected}
@@ -39,8 +39,7 @@ export default function App() {
           showAwayHint={showAwayHint}
         />
       </section>
-      <footer className="bottom-bar">
-        <p>{onlineCount <= 1 ? '你现在独占泳池，叫同事来一起拼。' : '大家的屏幕正在拼成同一个泳池。'}</p>
+      <footer className="share-area">
         <ShareButton />
       </footer>
     </main>
